@@ -1,31 +1,66 @@
 <!doctype html>
-<html lang="zh-CN" data-host="pages"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#112b43"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="description" content="对照宽基指数与 ETF 份额水位，查看汇金持仓披露、板块变化和月度明细。"><title>潮位 · ETF 观察</title><link rel="stylesheet" href="./style.css?v=2f3693ee2288"><link rel="icon" href="./mark.svg?v=d1db44f4b563"></head>
-<body><div id="board"><header><div class="wrap topline"><a class="logo" href="#watch"><img src="./mark.svg?v=d1db44f4b563" width="36" height="36" alt="">潮位<span>ETF 观察</span></a><nav><a href="#watch">水位总览</a><a href="#holder">国家队观察</a><a href="#rotation">板块对比</a><a href="#history">历史明细</a></nav><button id="help">数据说明</button></div></header>
-<main class="wrap"><div id="loading">正在加载历史数据…</div>
+<html lang="zh-CN" data-host="pages" data-version="ed7e70c6de17">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="对照宽基指数与 ETF 份额水位，查看各类 ETF 的净申购和份额变化明细。"><title>潮位 · ETF 观察</title>
+<link rel="stylesheet" href="./style.css?v=406a762259bf">
+<link rel="icon" href="./mark.svg?v=d1db44f4b563">
+</head>
+<body>
+<header><div class="wrap bar">
+<a class="logo" href="#watch"><img src="./mark.svg?v=d1db44f4b563" width="32" height="32" alt="">潮位<span>ETF 观察</span></a>
+<nav><a href="#watch">份额水位</a><a href="#history">变化明细</a></nav>
+<button id="help" aria-label="数据说明"><span>数据说明</span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.3"/></svg></button>
+</div></header>
+<main class="wrap">
+<div id="loading">正在读取 ETF 数据…</div>
 <div id="dashboard" hidden>
 <div id="datebar"></div>
 <section id="watch" hidden>
-<div class="row mast"><h1>ETF 份额水位</h1><div id="selects"><label class="picker"><span id="catLabel" aria-hidden="true"></span><select id="category" aria-label="指数或行业"></select></label><label class="picker"><span id="prodLabel" aria-hidden="true"></span><select id="product" aria-label="ETF 产品"></select></label></div></div>
-<div class="layout">
-<article class="card chartcard">
-<div class="row"><h2 id="chartname"></h2><span id="asof"></span></div>
-<p id="disclaimer" class="caption" hidden>以 2025 年报中具名的宽基 ETF 为固定样本。蓝色为全体持有人份额，无法据此确定汇金持仓。</p><div id="metrics"></div><div id="summary" class="phone"></div>
-<div class="row tools"><div class="row legend"><button aria-pressed="true" id="water"><i></i>份额水位</button><button id="bench" aria-pressed="true"><i></i><span></span></button></div><div class="seg" id="range"></div></div>
-<div id="plot"><canvas aria-label="ETF 份额水位和对应指数走势，下方为各期总份额净变化" role="img"></canvas><div id="tip" hidden></div></div>
-<div class="row slide"><button id="prev" aria-label="上一期">‹</button><input id="cursor" type="range" min="0" step="1" aria-label="回放日期"><button id="next" aria-label="下一期">›</button></div>
-<div class="row under"><span id="period"></span><select aria-label="图表周期" id="grain"><option value="d">日线</option><option value="w">周线</option><option value="m">月线</option><option value="q">季线</option><option value="y">年线</option></select><button id="custom">自选日期</button></div>
-<p id="peak" class="phone"></p><div id="compare"></div><div id="dates" hidden><input type="date" id="start" aria-label="开始日期"> 至 <input type="date" id="end" aria-label="结束日期"><button id="apply">应用</button></div>
-</article>
-<aside class="card"><div class="row"><h2>宽基速览</h2><small id="asideDate"></small></div><div class="rail head"><span>指数 / 样本</span><span>近 60 日水位</span><span>水位</span><span>5日变化</span></div><div id="groups"></div><p class="caption">各组按固定样本合计份额计算。变化单位为百分点，点击可切换主图。</p><a href="#holder" class="mini"><b>汇金持仓披露</b><span>查看具名记录和可推算范围</span></a></aside>
+<div class="card">
+<div class="row head">
+<label class="chooser"><select id="category" aria-label="选择指数或板块"></select><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></label>
+<span id="coverage"></span>
 </div>
-<article class="card bottom"><div class="row"><h2>样本拆解</h2><a href="#history">历史明细</a></div><div id="detail" class="scroll"></div><p class="caption" id="foot"></p></article>
+<div id="focus">
+<div class="row headline"><h1 id="chartname"></h1><button id="today"></button></div>
+<div id="metrics"></div>
+<div id="peak"></div>
+<div class="row controls">
+<div class="seg" id="range"></div>
+<button id="full" aria-label="全屏图表" title="全屏图表"><svg viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg></button>
+</div>
+<div class="row chartTools">
+<div class="legend"><button id="water" aria-pressed="true"><i></i>份额水位</button><button id="bench" aria-pressed="true"><i></i><span></span></button></div>
+<select id="grain" aria-label="图表粒度"></select>
+</div>
+<div id="plot"><canvas tabindex="0" aria-label="份额水位与对应指数曲线，左右方向键选日期，双指缩放"></canvas></div>
+<div class="row bounds"><span id="bounds"></span><button id="resetZoom" hidden>重置缩放</button><span id="hint">按住查看 · 双指缩放</span></div>
+</div>
+</div>
+<details class="samples"><summary id="sampleTitle"></summary><div id="members"></div></details>
 </section>
-<section id="holder" hidden><div class="mast"><h1>国家队观察</h1><p>仅统计中央汇金投资、中央汇金资管在持有人名单中的直接持有份额。</p><button class="primary" data-jump="汇金历史样本">查看年报样本水位与沪深300走势</button></div><article class="card" id="case"></article>
-<article class="card bottom"><h2>历史具名持仓与最新基金总份额</h2><p class="caption">同一行比较的是不同日期、不同范围的数量。空白披露用「—」表示，不能视作清仓。单位为亿份。</p><div id="records" class="scroll"></div></article></section>
-<section id="rotation" hidden><div class="row mast"><h1>板块对比</h1><div class="seg" id="windows"></div></div><article class="card"><div class="row"><h2>样本资金与价格</h2><select id="sort" aria-label="排序"><option value="flow">按净申购额</option><option value="power">按申购强度</option><option value="relative">按相对涨幅</option><option value="days">按净申购天数</option></select></div><p class="caption" id="rotdate"></p><div id="rot" class="scroll"></div><p class="caption">宽基用指数涨跌幅，行业和商品用代表 ETF 收盘价涨跌幅，均相对沪深 300 比较。剔除列从组内去掉绝对净额最大的一只，单只样本不计算。</p></article></section>
-<section id="history" hidden><div class="row mast"><h1>历史明细</h1><div class="seg" id="interval"></div></div>
-<article class="card"><div class="row"><select id="mode" aria-label="统计口径"><option value="change">份额净变化（亿份）</option><option value="flow">估算净申购（亿元）</option><option value="water">期末水位（%）</option><option value="amount">期末份额（亿份）</option><option value="return">区间涨跌幅（%）</option></select><div class="row"><button id="csv">导出 CSV</button><button id="excel" class="primary">导出 Excel</button></div></div><button class="phone" id="pickGroups" aria-controls="checks" aria-expanded="false">筛选分组</button><div id="checks"></div><p id="historyNote" class="caption"></p><div class="scroll" id="matrix"></div><button id="more">显示更多</button></article></section>
-<footer>潮位 · ETF 观察　 <span>份额反映全体持有人的申赎，无法据此识别买卖主体或确认市场顶底。</span></footer></div>
-</main></div>
-<dialog id="method"><div class="row"><h2>数据与计算口径</h2><button id="close">关闭</button></div><div class="note">可选用新版 data.json 在本机查看。导入的文件仅保存在本机。<br><input type="file" id="importData" accept=".json"><button id="resetData">恢复站点数据</button><p id="feedback" role="status"></p></div><div id="methodBody"></div></dialog>
-<script src="./app.js?v=f8beac29b69e" defer></script></body></html>
+<section id="history" hidden>
+<div class="card">
+<div class="row head"><h1>变化明细</h1><button id="excel"><svg viewBox="0 0 24 24"><path d="M12 3v11m-4-4 4 4 4-4M4 15v5h16v-5"/></svg>下载 Excel</button></div>
+<div class="filters">
+<div id="checks"></div>
+<details id="other"><summary>行业与商品</summary><div id="extra"></div></details>
+<div class="row tableTools"><div class="seg" id="interval"></div><select id="mode" aria-label="ETF 变化单位"><option value="flow">估算净申购 · 亿元</option><option value="change">份额净变化 · 亿份</option></select></div>
+<p id="historyNote"></p>
+</div>
+<div id="matrix" tabindex="0" aria-label="指数与 ETF 变化明细，左右滚动查看各列"></div>
+<button id="more">加载更早记录</button>
+</div>
+</section>
+<footer>ETF 份额反映全体持有人的申赎，无法据此确认特定机构的买卖或市场顶底。</footer>
+</div></main>
+<dialog id="method"><div class="row"><h2>数据说明</h2><button id="close">关闭</button></div>
+<div id="methodBody"></div>
+<details><summary>导入本机数据</summary><p>可导入更新任务生成的 data.json，仅在本机保存。</p><input type="file" id="importData" accept=".json"><button id="resetData">恢复站点数据</button><p id="feedback" role="status"></p></details></dialog>
+<script src="./app.js?v=78d20e46edf1" defer></script>
+</body></html>
