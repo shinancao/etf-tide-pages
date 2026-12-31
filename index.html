@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN" data-host="pages" data-version="2f02a476f876">
+<html lang="zh-CN" data-host="pages" data-version="ab03ce8a3a8a">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="对照宽基指数与 ETF 份额水位，查看各类 ETF 的净申购和份额变化明细。"><title>潮位 · ETF 观察</title>
-<link rel="stylesheet" href="./style.css?v=406a762259bf">
+<link rel="stylesheet" href="./style.css?v=07925fb5f3aa">
 <link rel="icon" href="./mark.svg?v=d1db44f4b563">
 </head>
 <body>
@@ -22,12 +22,14 @@
 <div id="datebar"></div>
 <section id="watch" hidden>
 <div class="card">
+<div class="seg families" id="watchFamily" aria-label="水位分类"></div>
 <div class="row head">
 <label class="chooser"><select id="category" aria-label="选择指数或板块"></select><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></label>
 <span id="coverage"></span>
 </div>
 <div id="focus">
 <div class="row headline"><h1 id="chartname"></h1><button id="today"></button></div>
+<p id="reference" hidden></p>
 <div id="metrics"></div>
 <div id="peak"></div>
 <div class="row controls">
@@ -42,14 +44,16 @@
 <div class="row bounds"><span id="bounds"></span><button id="resetZoom" hidden>重置缩放</button><span id="hint">按住查看 · 双指缩放</span></div>
 </div>
 </div>
+<div class="row after"><button id="toDetails">查看该组变化明细 →</button></div>
 <details class="samples"><summary id="sampleTitle"></summary><div id="members"></div></details>
 </section>
 <section id="history" hidden>
 <div class="card">
 <div class="row head"><h1>变化明细</h1><button id="excel"><svg viewBox="0 0 24 24"><path d="M12 3v11m-4-4 4 4 4-4M4 15v5h16v-5"/></svg>下载 Excel</button></div>
 <div class="filters">
+<div class="seg families" id="tableFamily" aria-label="明细分类"></div>
+<div class="row choice"><span id="picked" role="status"></span><button id="allColumns"></button></div>
 <div id="checks"></div>
-<details id="other"><summary>行业与商品</summary><div id="extra"></div></details>
 <div class="row tableTools"><div class="seg" id="interval"></div><select id="mode" aria-label="ETF 变化单位"><option value="flow">估算净申购 · 亿元</option><option value="change">份额净变化 · 亿份</option></select></div>
 <p id="historyNote"></p>
 </div>
@@ -62,5 +66,5 @@
 <dialog id="method"><div class="row"><h2>数据说明</h2><button id="close">关闭</button></div>
 <div id="methodBody"></div>
 <details><summary>导入本机数据</summary><p>可导入更新任务生成的 data.json，仅在本机保存。</p><input type="file" id="importData" accept=".json"><button id="resetData">恢复站点数据</button><p id="feedback" role="status"></p></details></dialog>
-<script src="./app.js?v=78d20e46edf1" defer></script>
+<script src="./app.js?v=731068b3bfba" defer></script>
 </body></html>
